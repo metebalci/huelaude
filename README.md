@@ -69,7 +69,13 @@ HUE_LIGHT_IDS=27c63af3-...,4d8e9f01-...
 
 ### 5. Wire up Claude Code
 
-Merge `settings.snippet.json` into `~/.claude/settings.json` (or your project's `.claude/settings.json`). Adjust the path to `hue.sh` if you've cloned this somewhere other than `/path/to/huelaude`.
+Merge `settings.snippet.json` into one of:
+
+- `~/.claude/settings.json` — user-level, fires for **every** project.
+- `<project>/.claude/settings.json` — project-level, committed, only fires inside that project (and shared with teammates).
+- `<project>/.claude/settings.local.json` — project-level, gitignored, only fires inside that project (just you).
+
+Hooks from all three merge when you're inside a project, so a project-scoped hook only runs while Claude Code is working in that directory. Pick project scope if you only want the lamp reacting to one repo. Adjust the path to `hue.sh` if you've cloned this somewhere other than `/path/to/huelaude`.
 
 The default mapping:
 
