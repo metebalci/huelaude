@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "/path/to/huelaude/hue.sh set idle" } ] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "/path/to/huelaude/hue.sh set working" } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "/path/to/huelaude/hue.sh set attention" } ] }
+    ],
+    "Notification": [
+      { "hooks": [ { "type": "command", "command": "/path/to/huelaude/hue.sh set attention" } ] }
+    ],
+    "SessionEnd": [
+      { "hooks": [ { "type": "command", "command": "/path/to/huelaude/hue.sh set off" } ] }
+    ]
+  }
+}

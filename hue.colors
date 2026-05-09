@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Mete Balci
+#
+# Color palette and state mappings for hue.sh. Sourced as bash.
+#
+# COLOR_<NAME>   "x y"           CIE 1931 xy chromaticity coordinates.
+# STATE_<NAME>   "COLOR BRIGHT"  Color name + brightness (0-100). off is special.
+
+# --- 16-color palette ----------------------------------------------------
+COLOR_RED="0.6750 0.3220"
+COLOR_ORANGE="0.6109 0.3750"
+COLOR_AMBER="0.5267 0.4133"
+COLOR_YELLOW="0.4447 0.4757"
+COLOR_LIME="0.3866 0.5709"
+COLOR_GREEN="0.4084 0.5166"
+COLOR_EMERALD="0.2853 0.5807"
+COLOR_CYAN="0.2247 0.3287"
+COLOR_SKY="0.1830 0.2360"
+COLOR_BLUE="0.1670 0.0400"
+COLOR_INDIGO="0.1947 0.0879"
+COLOR_PURPLE="0.2725 0.1093"
+COLOR_MAGENTA="0.3850 0.1570"
+COLOR_PINK="0.4453 0.2271"
+COLOR_WHITE="0.3127 0.3290"
+COLOR_WARM_WHITE="0.4575 0.4099"
+
+# --- state -> color + brightness -----------------------------------------
+STATE_WORKING="BLUE 50"
+STATE_IDLE="WARM_WHITE 60"
+STATE_ATTENTION="RED 90"
