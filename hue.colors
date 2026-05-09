@@ -25,6 +25,6 @@ COLOR_WHITE="0.3127 0.3290"
 COLOR_WARM_WHITE="0.4575 0.4099"
 
 # --- state -> color + brightness -----------------------------------------
-STATE_WORKING="BLUE 50"
+STATE_WORKING="GREEN 20"
 STATE_IDLE="WARM_WHITE 60"
 STATE_ATTENTION="RED 90"
