@@ -75,7 +75,9 @@ Merge `settings.snippet.json` into one of:
 - `<project>/.claude/settings.json` — project-level, committed, only fires inside that project (and shared with teammates).
 - `<project>/.claude/settings.local.json` — project-level, gitignored, only fires inside that project (just you).
 
-Hooks from all three merge when you're inside a project, so a project-scoped hook only runs while Claude Code is working in that directory. Pick project scope if you only want the lamp reacting to one repo. Adjust the path to `hue.sh` if you've cloned this somewhere other than `/path/to/huelaude`.
+Hooks from all three merge when you're inside a project, so a project-scoped hook only runs while Claude Code is working in that directory. Pick project scope if you only want the lamp reacting to one repo.
+
+The snippet uses bare `hue.sh` for readability — replace it with the absolute path to your clone (e.g. `/home/you/huelaude/hue.sh`) before pasting, since hooks don't run from this directory.
 
 The default mapping:
 
@@ -83,11 +85,12 @@ The default mapping:
 | --- | --- | --- |
 | `SessionStart` | idle | Claude is ready. |
 | `UserPromptSubmit` | working | You sent a prompt. |
+| `PreToolUse` | working | Claude is about to call a tool — covers resuming after a permission prompt or `AskUserQuestion` answer, which don't fire `UserPromptSubmit`. |
 | `Stop` | attention | Claude finished its turn — your move. |
 | `Notification` | attention | Claude needs you (e.g. permission prompt). |
 | `SessionEnd` | off | Session over. |
 
-The default mapping treats both end-of-turn and permission prompts as "attention", so red always means *act now*. If you'd rather distinguish them, remap `Stop` to `idle` (green) and reserve red for permission-blocking notifications. You can also add `PreToolUse → working` if you want the lamp to revert to blue while Claude resumes work after a permission prompt.
+The default mapping treats both end-of-turn and permission prompts as "attention", so red always means *act now*. If you'd rather distinguish them, remap `Stop` to `idle` (green) and reserve red for permission-blocking notifications. The `PreToolUse → working` mapping causes a brief green flash between every tool call, including during permission prompts (red → green → red); drop it if you find that distracting, at the cost of the lamp staying red after you answer an `AskUserQuestion`.
 
 ## Customizing colors
 

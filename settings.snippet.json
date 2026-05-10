@@ -1,19 +1,22 @@
 {
   "hooks": {
     "SessionStart": [
-      { "hooks": [ { "type": "command", "command": "/path/to/huelaude/hue.sh set idle" } ] }
+      { "hooks": [ { "type": "command", "command": "hue.sh set idle" } ] }
     ],
     "UserPromptSubmit": [
-      { "hooks": [ { "type": "command", "command": "/path/to/huelaude/hue.sh set working" } ] }
+      { "hooks": [ { "type": "command", "command": "hue.sh set working" } ] }
+    ],
+    "PreToolUse": [
+      { "hooks": [ { "type": "command", "command": "hue.sh set working" } ] }
     ],
     "Stop": [
-      { "hooks": [ { "type": "command", "command": "/path/to/huelaude/hue.sh set attention" } ] }
+      { "hooks": [ { "type": "command", "command": "hue.sh set attention" } ] }
     ],
     "Notification": [
-      { "hooks": [ { "type": "command", "command": "/path/to/huelaude/hue.sh set attention" } ] }
+      { "hooks": [ { "type": "command", "command": "hue.sh set attention" } ] }
     ],
     "SessionEnd": [
-      { "hooks": [ { "type": "command", "command": "/path/to/huelaude/hue.sh set off" } ] }
+      { "hooks": [ { "type": "command", "command": "hue.sh set off" } ] }
     ]
   }
 }
